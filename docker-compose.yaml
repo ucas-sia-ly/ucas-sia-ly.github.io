@@ -1,9 +1,13 @@
+# Optional alternative to ./preview.sh if Docker Compose is installed.
 services:
   jekyll-site:
-    image: jekyll-site
+    image: yang-luo-homepage-preview:local
     build: .
-    volumes: [ .:/usr/src/app ]
-    ports: [ 4000:4000 ]
-    user: 1000:1000
-    environment: [ JEKYLL_ENV=docker ]
-    command: jekyll serve -H 0.0.0.0 -w --config _config.yml,_config_docker.yml
+    init: true
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /site
+    volumes:
+      - .:/site
+    ports:
+      - "127.0.0.1:4000:4000"
+      - "127.0.0.1:35729:35729"

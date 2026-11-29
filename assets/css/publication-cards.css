@@ -1,210 +1,37 @@
-/* ==========================================================================
-   Publication Card Styles - Premium Design
-   ========================================================================== */
+/* 论文列表：图片与文字分栏，使用轻量的边线和排版区分信息。 */
+.publications-section { width: 100%; padding-bottom: 32px; }
+.publication-card { width: 100%; margin: 0; padding: 14px 0 28px; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.publication-card + .publication-card { padding-top: 30px; border-top: 1px solid var(--line); }
+.publication-card-container { display: grid; grid-template-columns: 42% minmax(0, 1fr); gap: 30px; align-items: center; }
 
-.publication-card {
-  margin-bottom: 2rem;
-  padding: 0;
-  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
-  border-radius: 16px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.02);
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-}
+/* 期刊标签置于图片左上角，图片贴合外框并完整显示。 */
+.publication-card-image { position: relative; min-width: 0; }
+.venue-badge { position: absolute; top: 6px; left: -6px; z-index: 1; max-width: calc(100% - 6px); padding: 2px 10px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.publication-card-image a { display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid #e5e9ef; border-radius: 6px; background: #fff; box-shadow: 0 2px 8px #223b3a08; transition: border-color .18s ease; }
+.publication-image-link { cursor: pointer; }
+/* 鼠标点击不显示主题默认的橙色焦点框，键盘操作仍显示焦点。 */
+.publication-card-image .publication-image-link:focus { outline: none; }
+.publication-card-image .publication-image-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.publication-card-image .venue-badge { pointer-events: none; }
+.publication-card-image a:hover { border-color: #b6c7df; }
+.publication-card-image img { display: block; width: 100%; height: auto; object-fit: contain; }
+.page__content .publication-card-image a:hover img { box-shadow: none; }
+.publication-card-no-image { display: block; padding: 24px 16px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 14px; }
 
-.publication-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(102, 126, 234, 0.1);
-}
-
-.publication-card:last-child {
-  margin-bottom: 0;
-}
-
-.publication-card-container {
-  display: flex;
-  flex-direction: row;
-  gap: 0;
-  align-items: stretch;
-}
-
-/* Image Section with Venue Badge */
-.publication-card-image {
-  flex: 0 0 35%;
-  max-width: 35%;
-  min-width: 200px;
-  min-height: 220px;
-  position: relative;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 0;
-  overflow: hidden;
-}
-
-/* Venue Badge - Fancy tag style */
-.venue-badge {
-  position: absolute;
-  top: 0.8rem;
-  left: 0.8rem;
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
-  padding: 0.4rem 0.9rem;
-  border-radius: 4px;
-  box-shadow: 0 2px 12px rgba(0, 210, 255, 0.5);
-  z-index: 10;
-  letter-spacing: 0.5px;
-  backdrop-filter: blur(4px);
-}
-
-.publication-card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.4s ease, filter 0.4s ease;
-  filter: brightness(0.95);
-}
-
-.publication-card-image:hover img {
-  transform: scale(1.08);
-  filter: brightness(1.05);
-}
-
-/* Content Section */
-.publication-card-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 1.5rem 2rem;
-  background: linear-gradient(145deg, #ffffff 0%, #fafbfc 100%);
-}
-
-.publication-card-title {
-  font-size: 1.0rem;
-  font-weight: 700;
-  margin: 0 0 0.6rem 0;
-  line-height: 1.5;
-}
-
-.publication-card-title a {
-  color: #667eea;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.publication-card-title a:hover {
-  color: #764ba2;
-  text-decoration: none;
-  text-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
-}
-
-.publication-card-authors {
-  font-size: 0.8rem;
-  color: #424242;
-  margin: 0 0 0.6rem 0;
-  line-height: 1.6;
-}
-
-.publication-card-project {
-  margin: 0.6rem 0;
-}
-
-.publication-card-project a {
-  display: inline-block;
-  color: #fff;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 0.5rem 1.2rem;
-  border-radius: 6px;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
-}
-
-.publication-card-project a:hover {
-  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
-  text-decoration: none;
-}
-
-.publication-card-highlights {
-  margin: 0.8rem 0 0 0;
-  padding-left: 1.2rem;
-  font-size: 0.88rem;
-  color: #555;
-  line-height: 1.9;
-}
-
-.publication-card-highlights li {
-  margin-bottom: 0.5rem;
-  position: relative;
-}
-
-.publication-card-highlights li::marker {
-  color: #667eea;
-}
-
-.publication-card-excerpt {
-  font-size: 0.88rem;
-  color: #555;
-  margin: 0.6rem 0 0 0;
-  line-height: 1.9;
-}
-
-.publication-card-abstract {
-  font-size: 0.8rem;
-  color: #444;
-  margin: 0.8rem 0 0 0;
-  line-height: 1.8;
-  text-align: justify;
-}
-
-/* Responsive Design */
-@media screen and (max-width: 900px) {
-  .publication-card-container {
-    flex-direction: column;
-  }
-  
-  .publication-card-image {
-    flex: none;
-    max-width: 100%;
-    min-width: auto;
-    min-height: 200px;
-    padding: 0;
-  }
-  
-  .publication-card-image img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    object-position: center;
-  }
-  
-  .publication-card-content {
-    padding: 1.2rem 1.5rem 1.5rem;
-  }
-  
-  .venue-badge {
-    top: 0.6rem;
-    left: 0.6rem;
-  }
-}
-
-/* ==========================================================================
-   Publications Section
-   ========================================================================== */
-
-.publications-section {
-  margin-top: 1.5rem;
-  width: 100%;
-}
-
-.publication-card {
-  width: 100%;
+/* 右侧依次为标题、作者和研究内容，不再加入 Project 标签。 */
+.publication-card-content { padding: 0; min-width: 0; }
+.page__content .publication-card-title { font-size: 18px; font-weight: 600; line-height: 1.45; margin: 0 0 9px; overflow-wrap: anywhere; }
+.page__content .publication-card-title a { color: var(--accent); text-decoration: none; }
+.page__content .publication-card-title a:hover { color: #163769; text-decoration: underline; text-underline-offset: 3px; }
+.page__content .publication-card-authors { color: var(--muted); font-size: 13px; line-height: 1.75; margin: 0; }
+.publication-card-summary { margin-top: 13px; padding-top: 12px; border-top: 1px solid #edf0f3; }
+.page__content .publication-card-highlights { margin: 0; padding-left: 17px; font-size: 14px; color: var(--ink); line-height: 1.75; }
+.page__content .publication-card-highlights li { padding: 0 0 0 2px; margin: 0 0 9px; overflow-wrap: anywhere; }
+.page__content .publication-card-highlights li:last-child { margin-bottom: 0; }
+.publication-card-highlights li::marker { color: #8299b8; font-size: .8em; }
+.page__content .publication-card-abstract, .page__content .publication-card-excerpt { font-size: 14px; line-height: 1.8; color: var(--ink); margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 850px) {
+  .publication-card-container { grid-template-columns: 1fr; gap: 20px; }
+  .publication-card-image { width: 100%; max-width: 440px; }
+  .page__content .publication-card-title { font-size: 17px; }
 }

@@ -1,29 +1,44 @@
 ---
 permalink: /
-excerpt: "About me"
+excerpt: "Yang Luo — M.S. student at SIA, Chinese Academy of Sciences. Research in robot control."
 author_profile: true
-redirect_from: 
+redirect_from:
   - /about/
   - /about.html
 ---
 
-My name is Yang Luo. I received my B.S. degree in Mechanical Engineering from Central South University, Changsha, China, in 2025. I am currently pursuing my M.S. degree at the Shenyang Institute of Automation, Chinese Academy of Sciences. My current research interests include Robot Control.
+{% assign home = site.data.home %}
+<section class="intro-section" id="about" aria-label="About me">
+  <p class="intro-description">{{ home.intro.description_html }}</p>
+</section>
 
-## 🔥 News
-{: #news}
-* 2024.10: 🎉🎉 Our paper TREC is submitted to IEEE T-IM 2025!
+<section class="home-section" id="news" aria-labelledby="news-title">
+  <div class="section-heading"><h2 id="news-title">News</h2></div>
+  {% for item in home.news %}
+  <div class="news-item"><time datetime="{{ item.datetime | escape }}">{{ item.date_label | escape }}</time><p>{{ item.content_html }}</p></div>
+  {% endfor %}
+</section>
 
-## 📖 Educations
-{: #educations}
-* *2025.09 - present*, Master, The State Key Laboratory of Robotics at Shenyang Institute of Automation, Chinese Academy of Sciences, Shenyang, China.
-* *2021.09 - 2025.06*, Undergraduate, Department of Mechanical Engineering, Central South University, Changsha, China.
-* *2018.09 - 2021.06*, Sichuan Mianyang High School, Mianyang, China.
+<section class="home-section" id="educations" aria-labelledby="education-title">
+  <div class="section-heading"><h2 id="education-title">Education</h2></div>
+  <ol class="education-timeline">
+    {% for item in home.education %}
+    <li class="education-item{% if item.current %} education-item--current{% endif %}">
+      <div class="education-date">{{ item.period | escape }}</div>
+      <div class="education-details">
+        <div class="education-heading"><h3>{{ item.institution | escape }}</h3>{% if item.degree %}<span class="education-degree">{{ item.degree | escape }}</span>{% endif %}</div>
+        <p class="education-meta">{% if item.department %}{{ item.department | escape }} · {% endif %}{{ item.location | escape }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
 
-## 📝 Publications
-{: #publications}
-
-<div class="publications-section">
-{% for post in site.publications reversed %}
-  {% include publication-card.html post=post %}
-{% endfor %}
-</div>
+<section class="home-section" id="publications" aria-labelledby="publications-title">
+  <div class="section-heading"><h2 id="publications-title">Publications</h2></div>
+  <div class="publications-section">
+  {% for post in site.publications reversed %}
+    {% include publication-card.html post=post %}
+  {% endfor %}
+  </div>
+</section>

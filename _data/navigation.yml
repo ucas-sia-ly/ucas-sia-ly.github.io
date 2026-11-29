@@ -10,12 +10,12 @@
 main:
 
   - title: "About Me" # 对应图一的 About Me
-    url: /
+    url: /#about
     
   - title: "News"     # 如果你想点击跳转到特定位置，暂时可以先不加，或者指向主页
     url: /#news       # 这里的 #news 是锚点
     
-  - title: "Educations"
+  - title: "Education"
     url: /#educations
     
   - title: "Publications"

@@ -81,6 +81,12 @@ exclude:
   - package.json*
   - Rakefile
   - README
+  - README.md
+  - preview.sh
+  - scripts
+  - docker-compose.yaml
+  - docs
+  - Gemfile.lock
   - tmp
   - vendor
 keep_files:
