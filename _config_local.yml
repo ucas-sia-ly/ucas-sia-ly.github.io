@@ -1,0 +1,9 @@
+# 仅本地预览时加载：--config _config.yml,_config_local.yml
+# GitHub Pages 默认只读取 _config.yml，不会使用此文件。
+url: "http://127.0.0.1:4000"
+baseurl: ""
+host: "127.0.0.1"
+port: 4000
+# local/ 同时被 Git 和 Jekyll 正式构建排除。
+destination: local/_site
+livereload: true

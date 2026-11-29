@@ -14,19 +14,19 @@ collection: publications
 # permalink: /publication/2024-de-planner
 permalink: /academic-project-astro-template/
 # 论文发布或此页面创建的日期，格式为 YYYY-MM-DD，常用于按时间排序
-date: 2024-10-01
+date: 2026-9-15
 
 # 预告图/摘要图的文件名（通常存放在图片文件夹中），用于在首页列表卡片或详情页顶部展示
-teaser: "de-planner-teaser.png"
+teaser: ""
 
 # 简短作者列表（字符串形式），通常用于在主页的论文卡片等空间有限的地方显示，加星号(*)代表通讯作者
-authors_short: "author1,author2"
+authors_short: ""
 
 # 发表的期刊、会议或平台名称
-venue: "机器人"
+venue: "ICRA 2027"
 
 highlights:
-- "提出了xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+- "提出了exxxxxxxxx"
 - "提出了xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
 

@@ -1,0 +1,4 @@
+# Only dependencies enter the image. The working tree is mounted at runtime.
+**
+!Dockerfile
+!Gemfile

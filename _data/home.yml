@@ -1,0 +1,39 @@
+# 首页主内容：保存后，本地预览会自动更新。
+# YAML 使用空格缩进，不要用 Tab；带冒号、引号等符号的内容建议放在引号内。
+# 头像、邮箱与侧栏资料仍在 _config.yml；论文仍在 _publications/ 中维护。
+
+name:
+  english: "Yang Luo"
+  chinese: "罗阳"
+
+intro:
+  # 首页顶部只显示这一段简介；>- 允许将同一段文字分行编写。
+  description_html: >-
+    My name is Yang Luo. I received my B.S. degree in Mechanical Engineering from Central South University, Changsha, China, in 2025. I am currently pursuing my M.S. degree at the Shenyang Institute of Automation, Chinese Academy of Sciences. My current research interests include Visual Location Recognition and Generative Models.
+
+# 新闻按这里的顺序显示。添加新闻时，复制整个以“- datetime”开头的条目。
+# datetime 使用 YYYY-MM 或 YYYY-MM-DD；date_label 是页面上显示的日期。
+# content_html 支持 HTML；只改文字时，保留引号即可。
+news:
+  - datetime: "2026-9"
+    date_label: "Sep 2026"
+    content_html: 'Our paper is submitted to IEEE ICRA 2027! <span aria-label="Celebration">🎉</span>'
+
+# 教育经历按这里的顺序显示。添加经历时，复制整个以“- period”开头的条目。
+# current: true 仅将时间线节点标为蓝色圆点，不显示文字标签。
+# degree、department 可省略（例如高中经历）；其余字段填写普通文字即可。
+education:
+  - period: "2025.09 — Present"
+    current: true
+    institution: "Shenyang Institute of Automation, Chinese Academy of Sciences"
+    degree: "Master's degree"
+    department: "State Key Laboratory of Robotics and Intelligent Systems"
+    location: "Shenyang, China"
+  - period: "2021.09 — 2025.06"
+    institution: "Central South University"
+    degree: "B.S. in Mechanical Engineering"
+    department: "School of Mechanical and Electrical Engineering"
+    location: "Changsha, China"
+  - period: "2018.09 — 2021.06"
+    institution: "Sichuan Mianyang High School"
+    location: "Mianyang, China"

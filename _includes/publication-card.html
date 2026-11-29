@@ -13,13 +13,11 @@ Usage: {% include publication-card.html post=paper %}
         <span class="venue-badge">{{ include.post.venue }}</span>
       {% endif %}
       {% if include.post.teaser %}
-        <a href="{{ base_path }}{{ include.post.url }}">
-          <img src="{{ include.post.teaser | prepend: '/images/' | prepend: base_path }}" alt="{{ include.post.title }}">
+        <a class="publication-image-link" href="{{ base_path }}{{ include.post.url }}" aria-label="View publication: {{ include.post.title | escape }}">
+          <img src="{{ include.post.teaser | prepend: '/images/' | prepend: base_path }}" alt="{{ include.post.title | escape }}" loading="lazy" decoding="async">
         </a>
       {% else %}
-        <a href="{{ base_path }}{{ include.post.url }}">
-          <img src="{{ base_path }}/images/500x300.png" alt="{{ include.post.title }}">
-        </a>
+        <span class="publication-card-no-image">{{ include.post.title | escape }}</span>
       {% endif %}
     </div>
     
@@ -40,6 +38,8 @@ Usage: {% include publication-card.html post=paper %}
       {% endif %}
       
       <!-- Abstract / Description -->
+      {% if include.post.abstract or include.post.highlights or include.post.excerpt %}
+      <div class="publication-card-summary">
       {% if include.post.abstract %}
         <p class="publication-card-abstract">{{ include.post.abstract | strip_newlines | truncate: 500 }}</p>
       {% elsif include.post.highlights %}
@@ -50,6 +50,8 @@ Usage: {% include publication-card.html post=paper %}
         </ul>
       {% elsif include.post.excerpt %}
         <p class="publication-card-excerpt">{{ include.post.excerpt }}</p>
+      {% endif %}
+      </div>
       {% endif %}
     </div>
   </div>

@@ -1,35 +1,18 @@
-# Base image: Ruby with necessary dependencies for Jekyll
-FROM ruby:3.2
+# Keep Ruby and native build tools inside the preview image.
+FROM ruby:3.3-slim
 
-# Install dependencies
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    nodejs \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential git libssl-dev libyaml-dev pkg-config zlib1g-dev \
     && rm -rf /var/lib/apt/lists/*
 
-
-# Create a non-root user with UID 1000
-RUN groupadd -g 1000 vscode && \
-    useradd -m -u 1000 -g vscode vscode
-
-# Set the working directory
-WORKDIR /usr/src/app
-
-# Set permissions for the working directory
-RUN chown -R vscode:vscode /usr/src/app
-
-# Switch to the non-root user
-USER vscode
-
-# Copy Gemfile into the container (necessary for `bundle install`)
+# A separate Gemfile/lock stays in the image, never in the source checkout.
+WORKDIR /opt/preview
 COPY Gemfile ./
+RUN bundle install --jobs 4 --retry 3
+ENV BUNDLE_GEMFILE=/opt/preview/Gemfile
+# Preserve _config_local.yml URL instead of Jekyll rewriting it to 0.0.0.0.
+ENV JEKYLL_ENV=local
 
-
-
-# Install bundler and dependencies
-RUN gem install connection_pool:2.5.0
-RUN gem install bundler:2.3.26
-RUN bundle install
-
-# Command to serve the Jekyll site
-CMD ["jekyll", "serve", "-H", "0.0.0.0", "-w", "--config", "_config.yml,_config_docker.yml"]
+WORKDIR /site
+EXPOSE 4000 35729
+CMD ["bundle", "exec", "jekyll", "serve", "--config", "_config.yml,_config_local.yml", "--host", "0.0.0.0", "--livereload", "--livereload-port", "35729"]
